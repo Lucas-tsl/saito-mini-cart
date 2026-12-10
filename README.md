@@ -8,6 +8,8 @@ Plugin WordPress / WooCommerce de la famille Saito : améliore le mini-panier (t
 
 Réglages : **Saito → Mini-panier**. Reprend automatiquement, à l'activation, les réglages des modules « Barre de livraison » et « Redirection mini-panier » de Saito Dev Toolkit.
 
+📖 **Documentation et téléchargement : [lucas-troteseil.fr/saito/saito-mini-cart](https://lucas-troteseil.fr/saito/saito-mini-cart)**
+
 ## Développement
 
 ```
