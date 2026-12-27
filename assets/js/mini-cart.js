@@ -190,7 +190,16 @@
 			scheduleRefresh();
 		}
 	}
-	observer.observe( document.body, { childList: true, subtree: true, characterData: true } );
+	// aria-hidden : l'ouverture du tiroir ne change que des attributs, sans
+	// ajouter ni retirer d'élément. Sans lui, la barre et le carrousel
+	// n'apparaissaient qu'à la première modification du panier.
+	observer.observe( document.body, {
+		childList: true,
+		subtree: true,
+		characterData: true,
+		attributes: true,
+		attributeFilter: [ 'aria-hidden' ],
+	} );
 
 	[ 'wc-blocks_added_to_cart', 'wc-blocks_removed_from_cart' ].forEach( function ( name ) {
 		document.body.addEventListener( name, function () {
