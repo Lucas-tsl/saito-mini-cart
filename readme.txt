@@ -4,7 +4,7 @@ Tags: woocommerce, mini cart, free shipping bar, cross-sells, cart
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,9 @@ No. Everything runs on your site: the bar and the recommendations are computed b
 2. Settings: free shipping bar.
 
 == Changelog ==
+
+= 1.0.2 =
+* Fix: with the block mini cart, the free shipping bar, the recommended products and the custom buttons now appear as soon as the mini cart opens, not only after the first change to the cart.
 
 = 1.0.1 =
 * New look: the Saito icon and logo are now green.
