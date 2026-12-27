@@ -111,6 +111,14 @@ function saito_hub_catalog() {
 			'notion'      => '',
 			'wporg'       => '',
 		),
+		'ai-disclosure'  => array(
+			'name'        => 'Saito AI Disclosure',
+			'description' => __( 'Mentions « généré ou modifié par IA » sur les articles, pages, produits et images.', 'saito-mini-cart' ),
+			'github'      => 'https://github.com/Lucas-tsl/saito-ai-disclosure',
+			'docs'        => '',
+			'notion'      => '',
+			'wporg'       => '',
+		),
 	);
 
 	$active = apply_filters( 'saito_hub_plugins', array() );
