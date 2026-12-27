@@ -1,6 +1,6 @@
 {
   "name": "saito-mini-cart",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Mini-panier WooCommerce : barre de livraison gratuite, produits recommandés et boutons personnalisés.",
   "scripts": {

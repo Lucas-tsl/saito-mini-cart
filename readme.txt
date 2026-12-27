@@ -4,7 +4,7 @@ Tags: woocommerce, mini cart, free shipping bar, cross-sells, cart
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,10 @@ No. Everything runs on your site: the bar and the recommendations are computed b
 2. Settings: free shipping bar.
 
 == Changelog ==
+
+= 1.0.1 =
+* New look: the Saito icon and logo are now green.
+* The shared Saito menu lists Saito AI Disclosure.
 
 = 1.0.0 =
 * First release: free shipping progress bar, recommended products carousel, custom mini cart buttons, import of Saito Dev Toolkit settings.
