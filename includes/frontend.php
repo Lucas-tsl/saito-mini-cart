@@ -43,6 +43,7 @@ function saito_mc_mini_cart_shortcodes( $content ) {
 	return null === $result ? $content : $result;
 }
 add_action( 'rest_api_init', 'saito_mc_register_rest_route' );
+add_action( 'wc_ajax_saito_mc_fragments', 'saito_mc_ajax_fragments' );
 
 /**
  * Le mini-panier est présent sur tout le site (en-tête) : assets chargés
@@ -76,8 +77,7 @@ function saito_mc_enqueue_assets() {
 		'saito-mini-cart',
 		'saitoMiniCart',
 		array(
-			'restUrl'          => esc_url_raw( rest_url( 'saito-mini-cart/v1/fragments' ) ),
-			'restNonce'        => wp_create_nonce( 'wp_rest' ),
+			'fragmentsUrl'     => esc_url_raw( WC_AJAX::get_endpoint( 'saito_mc_fragments' ) ),
 			'addToCartUrl'     => esc_url_raw( WC_AJAX::get_endpoint( 'add_to_cart' ) ),
 			'progressMiniCart' => (bool) ( $settings['progress_enabled'] && $settings['progress_in_minicart'] ),
 			'reco'             => (bool) ( $settings['reco_enabled'] && $settings['reco_in_minicart'] ),
@@ -98,7 +98,8 @@ function saito_mc_enqueue_assets() {
 /**
  * GET /wp-json/saito-mini-cart/v1/fragments : barre et carrousel pour le
  * panier du visiteur. Lecture seule, publique (le panier est celui de la
- * session du visiteur).
+ * session du visiteur). Le script du site utilise plutôt l'adresse
+ * wc-ajax ci-dessous ; la route reste pour les pages déjà en cache.
  */
 function saito_mc_register_rest_route() {
 	register_rest_route(
@@ -113,27 +114,45 @@ function saito_mc_register_rest_route() {
 }
 
 /**
- * Réponse de la route : HTML de la barre (mini-panier, page panier,
- * shortcode) et du carrousel.
+ * ?wc-ajax=saito_mc_fragments : mêmes données, par la même voie que les
+ * fragments de WooCommerce. Pas de jeton de sécurité à écrire dans la page :
+ * il expirait sur une page servie par un cache, et la barre ne se mettait
+ * plus à jour. Lecture seule, le visiteur est reconnu par ses cookies.
+ */
+function saito_mc_ajax_fragments() {
+	nocache_headers();
+	wp_send_json( saito_mc_fragments() );
+}
+
+/**
+ * Réponse de la route REST.
  *
  * @return WP_REST_Response
  */
 function saito_mc_rest_fragments() {
+	$response = rest_ensure_response( saito_mc_fragments() );
+	// Propre au panier du visiteur : jamais mis en cache.
+	$response->header( 'Cache-Control', 'no-store, private' );
+	return $response;
+}
+
+/**
+ * HTML de la barre (mini-panier, page panier, shortcode) et du carrousel
+ * pour le panier du visiteur.
+ *
+ * @return string[]
+ */
+function saito_mc_fragments() {
 	if ( function_exists( 'wc_load_cart' ) && ( ! WC()->cart || ! WC()->session ) ) {
 		wc_load_cart();
 	}
 	if ( WC()->cart ) {
 		WC()->cart->calculate_totals();
 	}
-	$response = rest_ensure_response(
-		array(
-			'progressMiniCart' => saito_mc_setting( 'progress_in_minicart' ) ? saito_mc_progress_html( 'minicart' ) : '',
-			'progressCart'     => saito_mc_setting( 'progress_in_cart' ) ? saito_mc_progress_html( 'cart' ) : '',
-			'progressShortcode' => saito_mc_progress_html( 'shortcode' ),
-			'reco'             => saito_mc_recommendations_html(),
-		)
+	return array(
+		'progressMiniCart'  => saito_mc_setting( 'progress_in_minicart' ) ? saito_mc_progress_html( 'minicart' ) : '',
+		'progressCart'      => saito_mc_setting( 'progress_in_cart' ) ? saito_mc_progress_html( 'cart' ) : '',
+		'progressShortcode' => saito_mc_progress_html( 'shortcode' ),
+		'reco'              => saito_mc_recommendations_html(),
 	);
-	// Propre au panier du visiteur : jamais mis en cache.
-	$response->header( 'Cache-Control', 'no-store, private' );
-	return $response;
 }
