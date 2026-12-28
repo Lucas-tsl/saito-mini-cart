@@ -3,7 +3,7 @@
  * Plugin Name: Saito Mini Cart
  * Plugin URI: https://github.com/Lucas-tsl/saito-mini-cart
  * Description: Mini-panier WooCommerce : barre de livraison gratuite, carrousel de produits recommandés et boutons « Voir le panier » / « Commander » personnalisés.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SAITO_MC_VERSION', '1.0.2' );
+define( 'SAITO_MC_VERSION', '1.0.3' );
 define( 'SAITO_MC_FILE', __FILE__ );
 define( 'SAITO_MC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SAITO_MC_URL', plugin_dir_url( __FILE__ ) );

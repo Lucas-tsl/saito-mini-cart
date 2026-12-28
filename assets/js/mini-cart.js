@@ -2,7 +2,7 @@
  * Saito Mini Cart : barre de livraison gratuite, produits recommandés et
  * boutons personnalisés dans le mini-panier en blocs de WooCommerce (rendu
  * dans le navigateur), dans la page panier et le shortcode. Le contenu
- * vient du serveur (route REST saito-mini-cart/v1/fragments) : rien n'est
+ * vient du serveur (?wc-ajax=saito_mc_fragments) : rien n'est
  * déduit du texte affiché. Le mini-panier classique, lui, est déjà rendu
  * côté serveur et rafraîchi par les fragments WooCommerce.
  */
@@ -14,9 +14,13 @@
 		return;
 	}
 
+	// Page mise en cache avant la version 1.0.3 : adresse déduite de celle
+	// d'ajout au panier, qui a la même forme.
+	var fragmentsUrl = config.fragmentsUrl || String( config.addToCartUrl ).replace( 'add_to_cart', 'saito_mc_fragments' );
 	var last = null;
 	var timer = null;
 	var pending = false;
+	var queued = false;
 
 	/**
 	 * Place (ou retrouve) un emplacement dans le mini-panier en blocs. Le
@@ -138,26 +142,30 @@
 	}
 
 	function refresh() {
+		// Panier modifié pendant une requête : sa réponse sera dépassée, on en
+		// relance une dès qu'elle se termine.
 		if ( pending ) {
+			queued = true;
 			return;
 		}
 		pending = true;
-		fetch( config.restUrl, {
-			credentials: 'same-origin',
-			headers: { 'X-WP-Nonce': config.restNonce },
-		} )
+		fetch( fragmentsUrl, { method: 'POST', credentials: 'same-origin' } )
 			.then( function ( response ) {
 				return response.ok ? response.json() : null;
 			} )
 			.then( function ( data ) {
-				pending = false;
 				if ( data ) {
 					last = data;
 					render();
 				}
 			} )
-			.catch( function () {
+			.catch( function () {} )
+			.then( function () {
 				pending = false;
+				if ( queued ) {
+					queued = false;
+					refresh();
+				}
 			} );
 	}
 
