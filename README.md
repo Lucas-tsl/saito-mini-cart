@@ -1,3 +1,5 @@
+![Saito Mini Cart](.wordpress-org/assets/banner-1544x500.png)
+
 # Saito Mini Cart
 
 Plugin WordPress / WooCommerce de la famille Saito : améliore le mini-panier (tiroir du panier ouvert depuis l'en-tête), pour les thèmes en blocs (bloc Mini-Cart) comme pour les thèmes classiques (widget panier).
