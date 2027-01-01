@@ -44,6 +44,7 @@ function saito_mc_register_in_saito_hub( $plugins ) {
 	return $plugins;
 }
 
+require_once SAITO_MC_DIR . 'includes/i18n.php';
 require_once SAITO_MC_DIR . 'includes/settings.php';
 require_once SAITO_MC_DIR . 'includes/progress.php';
 require_once SAITO_MC_DIR . 'includes/recommendations.php';
