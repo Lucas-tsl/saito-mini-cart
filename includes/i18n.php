@@ -100,5 +100,6 @@ function saito_mc_dictionary_en() {
 		'Ajouter « %s » au panier' => 'Add "%s" to cart',
 		'Ajouter' => 'Add',
 		'Choisir' => 'Choose',
+		'Mini-panier WooCommerce : barre de livraison gratuite, carrousel de produits recommandés et boutons « Voir le panier » / « Commander » personnalisés.' => 'WooCommerce mini cart: free shipping bar, recommended products carousel and custom "View cart" / "Checkout" buttons.',
 	);
 }
