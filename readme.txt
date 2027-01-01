@@ -4,7 +4,7 @@ Tags: woocommerce, mini cart, free shipping bar, cross-sells, cart
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,9 @@ No. Everything runs on your site: the bar and the recommendations are computed b
 2. Settings: free shipping bar.
 
 == Changelog ==
+
+= 1.0.4 =
+* New Saito look: new logo, new menu icon, and green accents in the Saito dashboard.
 
 = 1.0.3 =
 * Fix: on a page served by a page cache, the free shipping bar and the recommended products stopped updating after 12 to 24 hours.
